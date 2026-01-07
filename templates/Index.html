@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}MovieFlix - Discover Amazing Movies{% endblock %}
+
+{% block content %}
+<div class="section-title">Popular Movies</div>
+<div class="movies-grid">
+    {% for movie in movies %}
+    <button class="movie-card" onclick="location.href='/movie/{{ movie.id }}'" style="all: unset; cursor: pointer; display: block; width: 100%; text-align: left;">
+        {% if movie.poster_path %}
+        <img src="https://image.tmdb.org/t/p/w300{{ movie.poster_path }}" alt="{{ movie.title }}" class="movie-poster">
+        {% else %}
+        <div class="movie-poster">
+            <i class="fas fa-film"></i>
+        </button>
+        {% endif %}
+        <div class="movie-info">
+            <a href="/movie/{{ movie.id }}" class="movie-title">{{ movie.title }}</a>
+            <div class="movie-meta">
+                <span>{{ movie.release_year or 'N/A' }}</span>
+                <span class="rating">{{ "%.1f"|format(movie.vote_average) }}</span>
+            </div>
+            {% if movie.genres %}
+            <div class="genres" style="margin-top: 0.5rem;">
+                {% for genre in movie.genres[:2] %}
+                <span class="genre-tag">{{ genre }}</span>
+                {% endfor %}
+            </div>
+            {% endif %}
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

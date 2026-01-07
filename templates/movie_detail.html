@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+
+{% block title %}{{ movie.title }} - MovieFlix{% endblock %}
+
+{% block sidebar %}{% endblock %}
+
+{% block content %}
+<a href="/" class="back-btn">
+    <i class="fas fa-arrow-left"></i> Back to Movies
+</a>
+
+<div class="movie-detail">
+    <div class="movie-header">
+        {% if movie.poster_path %}
+        <img src="https://image.tmdb.org/t/p/w500{{ movie.poster_path }}" alt="{{ movie.title }}" class="movie-poster-large">
+        {% else %}
+        <div class="movie-poster-large">
+            <i class="fas fa-film"></i>
+        </div>
+        {% endif %}
+        
+        <div class="movie-details">
+            <h1 class="movie-title-large">{{ movie.title }}</h1>
+            {% if movie.get('tagline') %}
+            <p class="movie-tagline">"{{ movie.tagline }}"</p>
+            {% endif %}
+            
+            <div class="movie-stats">
+                <div class="stat">
+                    <span class="stat-value">{{ "%.1f"|format(movie.vote_average) }}</span>
+                    <span class="stat-label">Rating</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-value">{{ movie.vote_count }}</span>
+                    <span class="stat-label">Votes</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-value">{{ movie.runtime or 'N/A' }}</span>
+                    <span class="stat-label">Minutes</span>
+                </div>
+                <div class="stat">
+                <span class="stat-value">{{ movie.release_date[:4] if movie.release_date else 'N/A' }}</span>
+                    <span class="stat-label">Year</span>
+                </div>
+            </div>
+
+            {% if movie.genres %}
+            <div class="genres">
+                {% for genre in movie.genres %}
+                <span class="genre-tag">{{ genre }}</span>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            {% if movie.overview %}
+            <div class="movie-overview">
+                <h3 style="color: #f5c518; margin-bottom: 1rem;">Overview</h3>
+                <p>{{ movie.overview }}</p>
+            </div>
+            {% endif %}
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 2rem;">
+                <div>
+                    <h3 style="color: #f5c518; margin-bottom: 1rem;">Details</h3>
+                    <p><strong>Budget:</strong> ${{ "{:,}".format(movie.budget) if movie.budget else 'N/A' }}</p>
+                    <p><strong>Revenue:</strong> ${{ "{:,}".format(movie.revenue) if movie.revenue else 'N/A' }}</p>
+                    <p><strong>Language:</strong> {{ movie.original_language.upper() if movie.original_language else 'N/A' }}</p>
+                    <p><strong>Status:</strong> {{ movie.get('status', 'N/A') }}</p>
+                </div>
+                <div>
+                    <h3 style="color: #f5c518; margin-bottom: 1rem;">Cast & Crew</h3>
+                    {% if movie.cast %}
+                    <p><strong>Cast:</strong> {{ movie.cast[:3]|join(', ') }}</p>
+                    {% endif %}
+                    {% if movie.crew %}
+                    <p><strong>Director:</strong> {{ movie.crew if movie.crew else 'N/A' }}</p>
+                    {% endif %}
+                    {% if movie.production_countries %}
+                    <p><strong>Countries:</strong> {{ movie.production_countries|join(', ') }}</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% if recommendations %}
+<div class="recommendations">
+    <h2 class="section-title">Recommended Movies</h2>
+    <div class="recommendations-grid">
+        {% for rec in recommendations %}
+        <button class="movie-card" onclick="location.href='/movie/{{ rec.id }}'" style="background:none;border:none;padding:0;text-align:left;width:100%;cursor:pointer;">
+            {% if rec.poster_path %}
+            <img src="https://image.tmdb.org/t/p/w300{{ rec.poster_path }}" alt="{{ rec.title }}" class="movie-poster">
+            {% else %}
+            <div class="movie-poster">
+                <i class="fas fa-film"></i>
+            </div>
+            {% endif %}
+            <div class="movie-info">
+                <a href="/movie/{{ rec.id }}" class="movie-title">{{ rec.title }}</a>
+                <div class="movie-meta">
+                    <span>{{ rec.release_year or 'N/A' }}</span>
+                    <span class="rating">{{ "%.1f"|format(rec.vote_average) }}</span>
+                </div>
+            </div>
+        </button>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+{% endblock %}

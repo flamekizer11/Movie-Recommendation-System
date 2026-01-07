@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}MovieFlix - Your Movie Recommendation System{% endblock %}</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='CSS/style.css') }}">
+</head>
+<body>
+    <header class="header">
+        <div class="nav-container">
+            <a href="/" class="logo">
+                <i class="fas fa-film"></i> MovieFlix
+            </a>
+            <div class="search-container">
+                <form action="/search" method="GET">
+                    <input type="text" name="q" class="search-box" placeholder="Search movies..." value="{{ request.args.get('q', '') }}">
+                    <button type="submit" class="search-btn">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-container">
+        {% block sidebar %}
+        <aside class="sidebar">
+            <h3><i class="fas fa-filter"></i> Filters</h3>
+            <form action="/search" method="GET" id="filter-form">
+                <input type="hidden" name="q" value="{{ request.args.get('q', '') }}">
+                
+                <div class="filter-group">
+                    <label for="genre">Genre</label>
+                    <select name="genre" id="genre">
+                        <option value="">All Genres</option>
+                        <option value="Action" {{ 'selected' if request.args.get('genre') == 'Action' }}>Action</option>
+                        <option value="Comedy" {{ 'selected' if request.args.get('genre') == 'Comedy' }}>Comedy</option>
+                        <option value="Drama" {{ 'selected' if request.args.get('genre') == 'Drama' }}>Drama</option>
+                        <option value="Horror" {{ 'selected' if request.args.get('genre') == 'Horror' }}>Horror</option>
+                        <option value="Romance" {{ 'selected' if request.args.get('genre') == 'Romance' }}>Romance</option>
+                        <option value="Thriller" {{ 'selected' if request.args.get('genre') == 'Thriller' }}>Thriller</option>
+                        <option value="Science Fiction" {{ 'selected' if request.args.get('genre') == 'Science Fiction' }}>Sci-Fi</option>
+                        <option value="Fantasy" {{ 'selected' if request.args.get('genre') == 'Fantasy' }}>Fantasy</option>
+                        <option value="Adventure" {{ 'selected' if request.args.get('genre') == 'Adventure' }}>Adventure</option>
+                        <option value="Crime" {{ 'selected' if request.args.get('genre') == 'Crime' }}>Crime</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="year">Release Year</label>
+                    <select name="year" id="year">
+                        <option value="">Any Year</option>
+                        {% for year in range(2024, 1950, -1) %}
+                        <option value="{{ year }}" {{ 'selected' if request.args.get('year') == year|string }}>{{ year }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="country">Country</label>
+                    <select name="country" id="country">
+                        <option value="">Any Country</option>
+                        <option value="United States" {{ 'selected' if request.args.get('country') == 'United States' }}>United States</option>
+                        <option value="United Kingdom" {{ 'selected' if request.args.get('country') == 'United Kingdom' }}>United Kingdom</option>
+                        <option value="France" {{ 'selected' if request.args.get('country') == 'France' }}>France</option>
+                        <option value="Germany" {{ 'selected' if request.args.get('country') == 'Germany' }}>Germany</option>
+                        <option value="Japan" {{ 'selected' if request.args.get('country') == 'Japan' }}>Japan</option>
+                        <option value="India" {{ 'selected' if request.args.get('country') == 'India' }}>India</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="min_rating">Minimum Rating</label>
+                    <select name="min_rating" id="min_rating">
+                        <option value="">Any Rating</option>
+                        <option value="7" {{ 'selected' if request.args.get('min_rating') == '7' }}>7.0+</option>
+                        <option value="8" {{ 'selected' if request.args.get('min_rating') == '8' }}>8.0+</option>
+                        <option value="9" {{ 'selected' if request.args.get('min_rating') == '9' }}>9.0+</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="sort_by">Sort By</label>
+                    <select name="sort_by" id="sort_by">
+                        <option value="popularity" {{ 'selected' if request.args.get('sort_by') == 'popularity' }}>Popularity</option>
+                        <option value="vote_average" {{ 'selected' if request.args.get('sort_by') == 'vote_average' }}>Rating</option>
+                        <option value="release_date" {{ 'selected' if request.args.get('sort_by') == 'release_date' }}>Release Date</option>
+                        <option value="revenue" {{ 'selected' if request.args.get('sort_by') == 'revenue' }}>Revenue</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="sort_order">Sort Order</label>
+                    <select name="sort_order" id="sort_order">
+                        <option value="desc" {{ 'selected' if request.args.get('sort_order') == 'desc' }}>Descending</option>
+                        <option value="asc" {{ 'selected' if request.args.get('sort_order') == 'asc' }}>Ascending</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="apply-filters-btn">
+                    <i class="fas fa-filter"></i> Apply Filters
+                </button>
+            </form>
+        </aside>
+        {% endblock %}
+
+        <main class="content">
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='JS/index.js') }}"></script>
+</body>
+</html>

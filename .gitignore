@@ -1,0 +1,35 @@
+# Virtual environment
+movie/
+
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+
+# Environment files
+.env
+
+# VS Code
+.vscode/
+
+# OS files
+.DS_Store
+
+# Python wheels
+*.whl
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Large data files
+credits.csv
+ratings.csv
+movies_metadata.csv
+
+# Editor directories
+.idea/
